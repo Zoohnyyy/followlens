@@ -213,6 +213,10 @@ followlens/
 └── docs/images/          Images for this page
 ```
 
+## License
+
+[MIT](LICENSE). You can use, change and share FollowLens freely, as long as you keep the copyright notice.
+
 ---
 
 <p align="center"><sub>FollowLens is an unofficial project. It isn't affiliated with, endorsed by or connected to Instagram or Meta.</sub></p>
