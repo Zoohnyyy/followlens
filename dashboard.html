@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FollowLens</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#ec4899"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+        <rect width="32" height="32" rx="9" fill="url(#lg)"/>
+        <circle cx="14.5" cy="14.5" r="6.5" fill="none" stroke="#fff" stroke-width="2.6"/>
+        <path d="m19.5 19.5 5 5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span>FollowLens</span>
+    </div>
+    <nav id="nav" class="nav" aria-label="Sections" hidden>
+      <button type="button" data-page="follow" aria-current="page">Followers</button>
+      <button type="button" data-page="saved">Saved</button>
+      <button type="button" data-page="reset">Reset feed</button>
+    </nav>
+    <div class="top-right">
+      <div id="acctChip" class="acct-chip" hidden></div>
+      <button id="btnSettings" class="btn ghost" type="button"></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Connect -->
+    <section id="viewConnect" class="connect" hidden>
+      <div class="connect-card panel">
+        <h1>See who doesn’t follow you back</h1>
+        <p class="lead">FollowLens works through your own Instagram login in this browser. Your password never goes through this tool.</p>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <div class="step-text"><b>Log in to Instagram</b><span>Use the normal instagram.com login in this browser, including two-factor if you use it.</span></div>
+            <button id="btnOpenIg" class="btn" type="button"></button>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div class="step-text"><b>Connect</b><span>Come back here. FollowLens connects on its own once you’re logged in, or press Connect.</span></div>
+            <button id="btnConnect" class="btn primary" type="button"></button>
+          </li>
+        </ol>
+        <p id="connectMsg" class="fine" role="status"></p>
+      </div>
+    </section>
+
+    <!-- App -->
+    <section id="viewApp" hidden>
+      <div id="banners" class="banners"></div>
+
+      <div class="grid">
+        <div class="main-col">
+        <div id="pageFollow">
+        <div id="profile" class="profile panel"></div>
+        <div id="stats" class="stats" role="tablist" aria-label="Lists"></div>
+        <section class="panel list-panel" aria-labelledby="listTitle">
+          <div id="listHead" class="list-head"></div>
+          <div class="toolbar">
+            <label class="search">
+              <span id="searchIcon"></span>
+              <input id="q" type="search" placeholder="Search username or name" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="chips">
+              <button class="chip" type="button" data-filter="hideVerified" aria-pressed="false">Hide verified</button>
+              <button class="chip" type="button" data-filter="hideKept" aria-pressed="false">Hide kept</button>
+            </div>
+            <select id="sort" class="select" aria-label="Sort">
+              <option value="default">Instagram order</option>
+              <option value="az">Username A–Z</option>
+              <option value="za">Username Z–A</option>
+            </select>
+          </div>
+          <div id="loader" class="loader" hidden></div>
+          <div id="selectRow" class="select-row"></div>
+          <div id="list" class="list" role="list"></div>
+          <div id="listFoot" class="list-foot"></div>
+        </section>
+        </div>
+        <div id="pageSaved" class="page" hidden></div>
+        <div id="pageReset" class="page" hidden></div>
+        </div>
+
+        <aside class="side">
+          <section id="autoPanel" class="panel auto" aria-live="polite"></section>
+          <section class="panel log-panel">
+            <div class="panel-title"><h3>Activity</h3><button id="btnClearLog" class="link" type="button">Clear</button></div>
+            <ol id="log" class="log"></ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="bulkbar" class="bulkbar" hidden></div>
+  <dialog id="dlg" class="dlg"></dialog>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

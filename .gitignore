@@ -1,0 +1,21 @@
+# Your own Instagram data: never commit it
+followlens-*.csv
+instagram-*
+*pending_follow_requests*
+*current_follow_requests*
+*.har
+
+# Packed extensions and signing keys
+*.pem
+*.crx
+*.zip
+
+# Secrets, editors, tools and OS files
+.env*
+.claude/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
