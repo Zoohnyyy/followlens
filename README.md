@@ -128,16 +128,13 @@ You can set your own numbers, but never below a 20-second wait or above 60 actio
 
 When Instagram pushes back, the queue reacts by itself:
 
-```mermaid
-flowchart LR
-    A[Next action] --> B{Instagram's answer}
-    B -->|OK| C[Random wait or break] --> A
-    B -->|Slow down| D[Cool down 20, 45, then 90 min] --> A
-    B -->|Slow down, 4th time in a row| E[Lock for 6 hours]
-    B -->|Action blocked| F[Lock for 24 hours]
-    B -->|Security check or logged out| G[Pause until you fix it]
-    B -->|10 failures in a row| H[Pause and ask you]
-```
+| What happens | What FollowLens does |
+|---|---|
+| 🟡 Instagram asks to slow down | Cools down for 20, then 45, then 90 minutes, and continues by itself |
+| 🟠 It asks a fourth time in a row | Locks the queue for 6 hours |
+| 🔴 Instagram blocks the action | Stops right away and locks for 24 hours |
+| 🔐 Security check, or you're logged out | Pauses until you sort it out in the Instagram tab |
+| ⚪ 10 failures in a row | Pauses and suggests what to try |
 
 ## Privacy
 
