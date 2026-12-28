@@ -133,7 +133,7 @@ flowchart LR
     A[Next action] --> B{Instagram's answer}
     B -->|OK| C[Random wait or break] --> A
     B -->|Slow down| D[Cool down 20, 45, then 90 min] --> A
-    D -->|4th time in a row| E[Lock for 6 hours]
+    B -->|Slow down, 4th time in a row| E[Lock for 6 hours]
     B -->|Action blocked| F[Lock for 24 hours]
     B -->|Security check or logged out| G[Pause until you fix it]
     B -->|10 failures in a row| H[Pause and ask you]
